@@ -1,5 +1,8 @@
 from pathlib import Path
+import sys
 from setuptools import setup, find_packages
+
+sys.path.insert(0, str(Path(__file__).parent))
 from whisperflow import __version__
 
 

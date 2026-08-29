@@ -5,6 +5,10 @@ build-backend = "setuptools.build_meta"
 [tool.pytest.ini_options]
 asyncio_mode = "strict"
 testpaths = ["tests"]
+filterwarnings = [
+    "ignore:.*The 'app' shortcut is now deprecated.*:DeprecationWarning",
+    "ignore:.*Please use `import python_multipart` instead.*:PendingDeprecationWarning"
+]
 
 [tool.coverage.run]
 source = ["whisperflow"]

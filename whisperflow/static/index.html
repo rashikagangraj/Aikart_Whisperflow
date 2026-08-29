@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>aiKart • Real-Time Speech AI &amp; Meeting Intelligence</title>
+  <link rel="icon" type="image/svg+xml" href="/static/logo-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --background: #f3f7fd;
+      --foreground: #091e42;
+      --card-bg: #ffffff;
+      --primary: #0050FF;
+      --primary-hover: #0040db;
+      --primary-light: #edf4ff;
+      --primary-border: #bfdbfe;
+      --primary-glow: rgba(0, 80, 255, 0.22);
+      --border: #e0ebf9;
+      --border-focus: #0050FF;
+      --muted: #475569;
+      --dim: #8fa0b5;
+      --accent-cyan: #00B4D8;
+      --accent-emerald: #10B981;
+      --accent-rose: #EF4444;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-full: 9999px;
+      --font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 12% 10%, rgba(0, 80, 255, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(0, 180, 216, 0.07) 0%, transparent 45%),
+        radial-gradient(#dbeafe 1.2px, transparent 1.2px);
+      background-size: auto, auto, 24px 24px;
+    }
+
+    @keyframes blueGradientShift {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    .blue-shimmer {
+      display: inline-block;
+      background: linear-gradient(90deg, #0050FF 0%, #0077FF 30%, #00B4D8 50%, #0077FF 70%, #0050FF 100%);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      animation: blueGradientShift 5s linear infinite;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 12px 32px rgba(0, 80, 255, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: all 0.25s ease;
+    }
+
+    .glass-card:hover {
+      border-color: #cbdcf7;
+      box-shadow: 0 16px 40px rgba(0, 80, 255, 0.07), 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(28px) saturate(180%);
+      border-bottom: 1.5px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0, 80, 255, 0.04);
+    }
+
+    .glass-pill {
+      background: #ffffff;
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-full);
+      padding: 6px 16px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .glass-pill:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(0, 80, 255, 0.15);
+    }
+
+    header {
+      height: 74px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      text-decoration: none;
+    }
+
+    .brand-logo-img {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.05));
+    }
+
+    .brand-divider {
+      width: 1.5px;
+      height: 24px;
+      background: var(--border);
+    }
+
+    .brand-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+    }
+
+    .mode-switch {
+      display: flex;
+      background: var(--background);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 80, 255, 0.12);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .status-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--foreground);
+      box-shadow: 0 2px 6px rgba(0, 80, 255, 0.03);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--accent-rose);
+    }
+
+    .status-dot.connected {
+      background-color: var(--accent-emerald);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+      animation: pulse-emerald 2s infinite;
+    }
+
+    @keyframes pulse-emerald {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+
+    .extension-btn {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: var(--radius-full);
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 2px 6px rgba(0, 80, 255, 0.04);
+      transition: all 0.2s ease;
+    }
+
+    .extension-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 2rem 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 450px;
+      gap: 2rem;
+    }
+
+    @media (max-width: 1120px) {
+      main {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+      }
+    }
+
+    .stage {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .hero-banner {
+      padding: 1.75rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: linear-gradient(135deg, #ffffff 0%, #edf4ff 100%);
+      border: 1.5px solid var(--primary-border);
+    }
+
+    .hero-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .audio-console {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .visualizer-box {
+      position: relative;
+      width: 100%;
+      height: 94px;
+      background: #f8fbff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: inset 0 2px 6px rgba(0, 80, 255, 0.03);
+    }
+
+    #visualizerCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .visualizer-empty-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--dim);
+      font-size: 0.85rem;
+      font-weight: 600;
+      pointer-events: none;
+      gap: 0.5rem;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .btn-primary-record {
+      background: var(--primary);
+      color: #ffffff;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 0.8rem 1.85rem;
+      border-radius: var(--radius-full);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      box-shadow: 0 6px 20px var(--primary-glow);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      user-select: none;
+    }
+
+    .btn-primary-record:hover {
+      background: var(--primary-hover);
+      transform: scale(1.03);
+      box-shadow: 0 8px 26px rgba(0, 80, 255, 0.38);
+    }
+
+    .btn-primary-record.recording {
+      background: var(--accent-rose);
+      box-shadow: 0 6px 22px rgba(239, 68, 68, 0.4);
+      animation: pulse-recording 1.8s infinite;
+    }
+
+    @keyframes pulse-recording {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    }
+
+    .stats-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 6px 18px;
+      border-radius: var(--radius-full);
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      box-shadow: 0 2px 6px rgba(0, 80, 255, 0.03);
+    }
+
+    .stat-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .transcript-card {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      min-height: 480px;
+    }
+
+    .transcript-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.85rem;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .transcript-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--foreground);
+    }
+
+    .live-chip {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .feed-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tool-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: var(--radius-full);
+      padding: 5px 12px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+      transition: all 0.2s ease;
+    }
+
+    .tool-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary-border);
+      background: var(--primary-light);
+    }
+
+    .feed-container {
+      flex: 1;
+      max-height: 440px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding-right: 0.5rem;
+    }
+
+    .feed-container::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .feed-container::-webkit-scrollbar-thumb {
+      background: var(--primary-border);
+      border-radius: var(--radius-full);
+    }
+
+    .empty-state {
+      height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--dim);
+      gap: 0.75rem;
+      text-align: center;
+    }
+
+    .empty-state-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .segment-bubble {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-left: 4.5px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      box-shadow: 0 4px 14px rgba(0, 80, 255, 0.03);
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .segment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    .segment-time {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .segment-latency {
+      font-family: var(--font-mono);
+      background: var(--primary-light);
+      padding: 2px 7px;
+      border-radius: 4px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .segment-text {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--foreground);
+      font-weight: 500;
+    }
+
+    .partial-bubble {
+      background: #edf4ff;
+      border: 1.5px dashed var(--primary);
+      border-left: 4.5px solid var(--accent-cyan);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .partial-header {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .partial-body {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--primary);
+      font-weight: 600;
+      font-style: italic;
+    }
+
+    /* Right Sidebar / Meeting Intelligence Studio */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sidebar-card {
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--foreground);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .intel-section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .intel-section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .task-item {
+      background: var(--primary-light);
+      border: 1.5px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+    }
+
+    .task-item.done {
+      opacity: 0.6;
+      text-decoration: line-through;
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+
+    .task-meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 0.25rem;
+    }
+
+    .project-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .project-chip {
+      background: #ffffff;
+      border: 1.5px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      box-shadow: 0 1px 3px rgba(0, 80, 255, 0.04);
+    }
+
+    .deadline-card {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .btn-remind {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-remind:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-ics {
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+    }
+
+    .preset-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .preset-chip {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .preset-chip:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .tune-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .badge-val {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    .custom-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: #dbeafe;
+      outline: none;
+    }
+
+    .custom-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: 0 2px 8px var(--primary-glow);
+    }
+
+    .custom-select, .custom-input {
+      font-family: var(--font-main);
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.6rem 0.85rem;
+      color: var(--foreground);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .custom-select:focus, .custom-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 80, 255, 0.15);
+    }
+
+    .dropzone {
+      border: 2px dashed var(--primary-border);
+      border-radius: var(--radius-md);
+      padding: 1.6rem 1rem;
+      text-align: center;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .dropzone-icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dropzone-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--foreground);
+    }
+
+    .dropzone-sub {
+      font-size: 0.75rem;
+      color: var(--dim);
+    }
+
+    footer {
+      border-top: 1.5px solid var(--border);
+      padding: 1.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: #ffffff;
+      margin-top: 2rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Glass Navigation -->
+  <header class="glass-nav">
+    <div class="brand-group">
+      <img src="/static/aikart-logo.jpeg" alt="aiKart" class="brand-logo-img">
+      <div class="brand-divider"></div>
+      <span class="brand-badge">WhisperFlow Studio</span>
+    </div>
+
+    <!-- Mode Switcher -->
+    <div class="mode-switch">
+      <button class="mode-btn active" id="btnModeMeeting">💼 Meeting Intelligence</button>
+      <button class="mode-btn" id="btnModeTuning">🎛️ Tuning Controls</button>
+    </div>
+
+    <div class="header-actions">
+      <div class="status-pill" id="connectionPill">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Disconnected</span>
+      </div>
+      <a href="/extension/popup.html" target="_blank" class="extension-btn" id="extensionLink">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+          <line x1="16" y1="8" x2="2" y2="22"></line>
+          <line x1="17.5" y1="15" x2="9" y2="15"></line>
+        </svg>
+        Chrome Extension
+      </a>
+      <a href="/docs" target="_blank" class="glass-pill" id="docsLink">
+        Docs
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main>
+    
+    <!-- Left Stage: Audio & Live Stream -->
+    <div class="stage">
+      
+      <!-- Welcome Hero Banner -->
+      <div class="glass-card hero-banner">
+        <h1 class="hero-title">
+          <span>Real-Time Speech AI</span>
+          <span class="blue-shimmer">• Meeting Assistant</span>
+        </h1>
+        <p class="hero-desc">
+          Live speech transcription with real-time extraction of Action Items, Active Projects, Deadlines, and Automated Reminders.
+        </p>
+      </div>
+
+      <!-- Audio Visualizer Console -->
+      <div class="glass-card audio-console">
+        <div class="visualizer-box">
+          <canvas id="visualizerCanvas"></canvas>
+          <div class="visualizer-empty-hint" id="visPlaceholder">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+              <line x1="12" y1="19" x2="12" y2="23"></line>
+              <line x1="8" y1="23" x2="16" y2="23"></line>
+            </svg>
+            <span>Microphone idle • Click "Start Live Meeting" or stream sample audio</span>
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="btn-group">
+            <button class="btn-primary-record" id="btnToggleRecord">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" id="micIcon">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+              <span id="btnRecordText">Start Live Meeting</span>
+            </button>
+            <button class="glass-pill" id="btnSampleAudio">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              Stream Sample Audio
+            </button>
+            <button class="glass-pill" id="btnRunNLP">
+              ✨ Extract Insights Now
+            </button>
+          </div>
+
+          <div class="stats-pill-group">
+            <div>Time: <span class="stat-val" id="timerVal">00:00</span></div>
+            <div>Latency: <span class="stat-val" id="latencyVal">0 ms</span></div>
+            <div>Tasks: <span class="stat-val" id="taskStatVal">0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Executive Summary & Key Insights Card (Upper Section) -->
+      <div class="glass-card" id="summaryCard" style="padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1.5px solid var(--border); padding-bottom: 0.85rem;">
+          <div style="display: flex; align-items: center; gap: 0.65rem;">
+            <span style="font-size: 1.15rem; font-weight: 800; color: var(--foreground);">📊 Executive Summary &amp; Key Insights</span>
+            <span class="brand-badge" id="summaryBadge" style="font-size: 0.72rem;">Live Synopsis</span>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <button class="tool-btn" id="btnCopyMinutes" title="Copy Markdown Meeting Minutes">
+              📋 Copy Minutes
+            </button>
+            <button class="tool-btn" id="btnDownloadMinutes" title="Export .md Report">
+              📥 Export .md
+            </button>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div>
+            <div style="font-size: 0.82rem; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 0.4rem;">
+              Executive Synopsis
+            </div>
+            <p id="summaryText" style="font-size: 0.95rem; line-height: 1.6; color: var(--foreground); font-weight: 500;">
+              Meeting transcript insights will automatically generate here after speech finishes.
+            </p>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div style="background: #f8fbff; border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 1rem;">
+              <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 0.5rem;">
+                🎯 Key Decisions &amp; Consensus
+              </div>
+              <ul id="decisionsList" style="padding-left: 1.2rem; font-size: 0.85rem; color: var(--foreground); line-height: 1.5;">
+                <li>Decisions agreed during discussion will be listed here.</li>
+              </ul>
+            </div>
+
+            <div style="background: #f8fbff; border: 1.5px solid var(--border); border-radius: var(--radius-sm); padding: 1rem;">
+              <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: #d97706; margin-bottom: 0.5rem;">
+                ⚠️ Blockers &amp; Dependencies
+              </div>
+              <ul id="blockersList" style="padding-left: 1.2rem; font-size: 0.85rem; color: var(--foreground); line-height: 1.5;">
+                <li>No blockers detected yet.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div style="background: var(--primary-light); border: 1.5px solid var(--primary-border); border-radius: var(--radius-sm); padding: 1rem;">
+            <div style="font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--primary); margin-bottom: 0.5rem;">
+              🚀 Structured Next Steps
+            </div>
+            <ol id="nextStepsList" style="padding-left: 1.2rem; font-size: 0.85rem; color: var(--foreground); font-weight: 600; line-height: 1.6;">
+              <li>Next steps will populate automatically.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Transcript Container (Lower Section) -->
+      <div class="glass-card transcript-card">
+        <div class="transcript-header">
+          <div class="transcript-title">
+            <span>Live Transcript Stream</span>
+            <span class="live-chip" id="liveIndicator" style="display: none;">
+              <span class="status-dot connected" style="width: 6px; height: 6px;"></span>
+              LIVE
+            </span>
+          </div>
+
+          <div class="feed-tools">
+            <button class="tool-btn" id="btnCopyTranscript" title="Copy text">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy
+            </button>
+            <button class="tool-btn" id="btnDownloadTranscript" title="Export TXT">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export TXT
+            </button>
+            <button class="tool-btn" id="btnClearTranscript" title="Clear">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              </svg>
+              Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Google Calendar Detected Alert Banner -->
+        <div id="gcalAlertBanner" style="display: none; background: #eff6ff; border: 1.5px solid #bfdbfe; border-radius: 12px; padding: 10px 14px; align-items: center; justify-content: space-between; gap: 8px;">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 1.1rem;">📅</span>
+            <span id="gcalAlertCountText" style="font-size: 0.85rem; color: #1e40af; font-weight: 600;">
+              0 calendar event(s) detected —
+            </span>
+          </div>
+          <button id="btnGcalBannerAction" style="font-size: 0.82rem; background: #0050FF; color: #ffffff; padding: 6px 14px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; transition: all 0.2s ease;">
+            Add to Google Calendar
+          </button>
+        </div>
+
+        <div class="feed-container" id="transcriptFeed">
+          <div class="empty-state" id="emptyFeed">
+            <div class="empty-state-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <p style="font-weight: 700; color: var(--foreground);">Meeting speech will appear in real time.</p>
+            <p style="font-size: 0.8rem; color: var(--muted);">Action items, projects, and deadlines are extracted automatically as you speak.</p>
+          </div>
+
+          <!-- Dynamic Partial Box -->
+          <div class="partial-bubble" id="partialBox" style="display: none;">
+            <div class="partial-header">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              Streaming Hypothesis (Tumbling Window)
+            </div>
+            <div class="partial-body" id="partialText"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right Sidebar -->
+    <div class="sidebar">
+      
+      <!-- Panel 1: Meeting Intelligence View (Default) -->
+      <div class="glass-card sidebar-card" id="panelMeetingIntel">
+        <div class="card-title">
+          <span>💼 Meeting Intelligence</span>
+          <span style="font-size: 0.72rem; color: var(--primary); font-weight: 800;">aiKart v1.1</span>
+        </div>
+
+        <!-- Action Items -->
+        <div class="intel-section">
+          <div class="intel-section-title">
+            <span>✅ Action Items &amp; Tasks</span>
+            <span id="actionItemsCount" style="color: var(--muted); font-size: 0.72rem;">0 items</span>
+          </div>
+          <div id="actionItemsContainer" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 180px; overflow-y: auto;">
+            <p style="font-size: 0.8rem; color: var(--dim);">Speak action items (e.g. "John will finish CRM by Friday") to auto-populate tasks.</p>
+          </div>
+        </div>
+
+        <!-- Projects Mentioned -->
+        <div class="intel-section">
+          <div class="intel-section-title">
+            <span>🚀 Projects Identified</span>
+          </div>
+          <div class="project-badges" id="projectsContainer">
+            <span class="project-chip">aiKart</span>
+            <span class="project-chip">WhisperFlow</span>
+          </div>
+        </div>
+
+        <!-- Deadlines & Reminders -->
+        <div class="intel-section">
+          <div class="intel-section-title">
+            <span>⏰ Deadlines &amp; Reminders</span>
+          </div>
+          <div id="deadlinesContainer" style="display: flex; flex-direction: column; gap: 0.5rem; max-height: 160px; overflow-y: auto;">
+            <p style="font-size: 0.8rem; color: var(--dim);">Deadlines with 1-click reminders and .ics calendar exports will appear here.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Tuning Controls (Hidden by default, toggled via mode switcher) -->
+      <div class="glass-card sidebar-card" id="panelTuning" style="display: none;">
+        <div class="card-title">
+          <span>🎛️ Live Fine-Tuning Studio</span>
+        </div>
+
+        <!-- Presets -->
+        <div class="preset-chips">
+          <button class="preset-chip" onclick="applyPreset('precise')">⚡ Exact (0.0)</button>
+          <button class="preset-chip" onclick="applyPreset('balanced')">⚖️ Balanced (0.1)</button>
+          <button class="preset-chip" onclick="applyPreset('tech')">💻 Tech Glossary</button>
+          <button class="preset-chip" onclick="applyPreset('stable')">🛡️ Stable Sentences</button>
+        </div>
+
+        <div class="tune-form">
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>Whisper Model</span>
+              <span class="badge-val" id="badgeModel">tiny.en.pt</span>
+            </div>
+            <select class="custom-select" id="tuneModelSelect">
+              <option value="tiny.en.pt">tiny.en.pt (75MB • Fast)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>Target Language</span>
+              <span class="badge-val" id="badgeLang">en</span>
+            </div>
+            <select class="custom-select" id="tuneLangSelect">
+              <option value="en">English (en)</option>
+              <option value="es">Spanish (es)</option>
+              <option value="fr">French (fr)</option>
+              <option value="de">German (de)</option>
+              <option value="hi">Hindi (hi)</option>
+              <option value="ja">Japanese (ja)</option>
+              <option value="zh">Chinese (zh)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>Decoding Temperature</span>
+              <span class="badge-val" id="badgeTemp">0.0</span>
+            </div>
+            <input type="range" class="custom-slider" id="tuneTempSlider" min="0.0" max="1.0" step="0.05" value="0.0">
+          </div>
+
+          <div class="form-group">
+            <div class="form-label-row">
+              <span>Domain Vocabulary / Prompt</span>
+            </div>
+            <input type="text" class="custom-input" id="tunePromptInput" placeholder="e.g. aiKart, WhisperFlow, PyTorch, CUDA, API">
+          </div>
+        </div>
+      </div>
+
+      <!-- File Upload Card -->
+      <div class="glass-card sidebar-card">
+        <div class="card-title">📁 Upload Meeting Audio</div>
+        <div class="dropzone" id="fileDropzone">
+          <input type="file" id="fileInput" accept="audio/*,.wav,.mp3,.m4a,.ogg" style="display: none;">
+          <div class="dropzone-icon-circle">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <div class="dropzone-label">Click or Drag &amp; Drop Meeting Audio</div>
+          <div class="dropzone-sub">WAV, MP3, M4A, OGG (auto-extracts action items)</div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <img src="/static/aikart-logo.jpeg" alt="aiKart" style="height: 24px; width: auto; display: block; mix-blend-mode: multiply;">
+      <span><strong>aiKart</strong> • Powered by OpenAI Whisper &amp; FastAPI</span>
+    </div>
+    <div class="footer-links">
+      <a href="/extension/popup.html" target="_blank">Chrome Extension</a>
+      <a href="/docs" target="_blank">OpenAPI Docs</a>
+      <a href="/ready" target="_blank">Health Status</a>
+      <a href="/models" target="_blank">Models API</a>
+    </div>
+  </footer>
+
+  <script>
+    let ws = null;
+    let audioContext = null;
+    let mediaStream = null;
+    let scriptProcessor = null;
+    let isRecording = false;
+    let startTime = null;
+    let timerInterval = null;
+    let latencyRecords = [];
+    let fullTranscript = [];
+
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const btnToggleRecord = document.getElementById('btnToggleRecord');
+    const btnRecordText = document.getElementById('btnRecordText');
+    const btnSampleAudio = document.getElementById('btnSampleAudio');
+    const btnRunNLP = document.getElementById('btnRunNLP');
+    const timerVal = document.getElementById('timerVal');
+    const latencyVal = document.getElementById('latencyVal');
+    const taskStatVal = document.getElementById('taskStatVal');
+    const liveIndicator = document.getElementById('liveIndicator');
+    const transcriptFeed = document.getElementById('transcriptFeed');
+    const emptyFeed = document.getElementById('emptyFeed');
+    const partialBox = document.getElementById('partialBox');
+    const partialText = document.getElementById('partialText');
+    const visPlaceholder = document.getElementById('visPlaceholder');
+    const visualizerCanvas = document.getElementById('visualizerCanvas');
+    const canvasCtx = visualizerCanvas.getContext('2d');
+    const fileDropzone = document.getElementById('fileDropzone');
+    const fileInput = document.getElementById('fileInput');
+
+    const btnModeMeeting = document.getElementById('btnModeMeeting');
+    const btnModeTuning = document.getElementById('btnModeTuning');
+    const panelMeetingIntel = document.getElementById('panelMeetingIntel');
+    const panelTuning = document.getElementById('panelTuning');
+
+    const actionItemsContainer = document.getElementById('actionItemsContainer');
+    const actionItemsCount = document.getElementById('actionItemsCount');
+    const projectsContainer = document.getElementById('projectsContainer');
+    const deadlinesContainer = document.getElementById('deadlinesContainer');
+
+    // Mode Switcher
+    btnModeMeeting.addEventListener('click', () => {
+      btnModeMeeting.classList.add('active');
+      btnModeTuning.classList.remove('active');
+      panelMeetingIntel.style.display = 'flex';
+      panelTuning.style.display = 'none';
+    });
+
+    btnModeTuning.addEventListener('click', () => {
+      btnModeTuning.classList.add('active');
+      btnModeMeeting.classList.remove('active');
+      panelTuning.style.display = 'flex';
+      panelMeetingIntel.style.display = 'none';
+    });
+
+    // Request Notification Permission for Reminders
+    if ("Notification" in window && Notification.permission !== "granted") {
+      Notification.requestPermission();
+    }
+
+    // Tuning Elements
+    const tuneModelSelect = document.getElementById('tuneModelSelect');
+    const tuneLangSelect = document.getElementById('tuneLangSelect');
+    const tuneTempSlider = document.getElementById('tuneTempSlider');
+    const tunePromptInput = document.getElementById('tunePromptInput');
+    const badgeModel = document.getElementById('badgeModel');
+    const badgeLang = document.getElementById('badgeLang');
+    const badgeTemp = document.getElementById('badgeTemp');
+
+    tuneTempSlider.addEventListener('input', (e) => badgeTemp.textContent = parseFloat(e.target.value).toFixed(2));
+    tuneLangSelect.addEventListener('change', (e) => badgeLang.textContent = e.target.value);
+    tuneModelSelect.addEventListener('change', (e) => badgeModel.textContent = e.target.value);
+
+    window.applyPreset = function(type) {
+      if (type === 'precise') {
+        tuneTempSlider.value = 0.0;
+      } else if (type === 'balanced') {
+        tuneTempSlider.value = 0.1;
+      } else if (type === 'tech') {
+        tuneTempSlider.value = 0.0;
+        tunePromptInput.value = "aiKart, WhisperFlow, PyTorch, CUDA, FastAPI, Uvicorn, WebSocket, Python, API";
+      }
+      badgeTemp.textContent = parseFloat(tuneTempSlider.value).toFixed(2);
+      if (isRecording) reconnectWithCurrentTuning();
+    };
+
+    async function loadModelsList() {
+      try {
+        const res = await fetch('/models');
+        if (res.ok) {
+          const data = await res.json();
+          tuneModelSelect.innerHTML = '';
+          data.available_models.forEach(m => {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = m;
+            if (m === data.default_model) opt.selected = true;
+            tuneModelSelect.appendChild(opt);
+          });
+          badgeModel.textContent = data.default_model;
+        }
+      } catch (err) {
+        console.warn('Could not fetch models list', err);
+      }
+    }
+    loadModelsList();
+
+    let analyser = null;
+    let dataArray = null;
+    let animationId = null;
+
+    function resizeCanvas() {
+      visualizerCanvas.width = visualizerCanvas.parentElement.clientWidth;
+      visualizerCanvas.height = visualizerCanvas.parentElement.clientHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function drawVisualizer() {
+      if (!analyser) return;
+      animationId = requestAnimationFrame(drawVisualizer);
+      analyser.getByteFrequencyData(dataArray);
+
+      canvasCtx.clearRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+      const width = visualizerCanvas.width;
+      const height = visualizerCanvas.height;
+      const barCount = 52;
+      const barWidth = (width / barCount) - 3;
+      const step = Math.floor(dataArray.length / barCount);
+
+      for (let i = 0; i < barCount; i++) {
+        const val = dataArray[i * step] || 0;
+        const barHeight = Math.max(4, (val / 255) * height * 0.85);
+        const x = i * (barWidth + 3);
+        const y = height - barHeight;
+
+        const gradient = canvasCtx.createLinearGradient(0, y, 0, height);
+        gradient.addColorStop(0, '#0050FF');
+        gradient.addColorStop(0.5, '#00B4D8');
+        gradient.addColorStop(1, 'rgba(0, 80, 255, 0.15)');
+
+        canvasCtx.fillStyle = gradient;
+        canvasCtx.beginPath();
+        canvasCtx.roundRect(x, y, barWidth, barHeight, [3, 3, 0, 0]);
+        canvasCtx.fill();
+      }
+    }
+
+    function buildWsUrl() {
+      const loc = window.location;
+      const proto = loc.protocol === 'https:' ? 'wss:' : 'ws:';
+      const params = new URLSearchParams({
+        model: tuneModelSelect.value || 'tiny.en.pt',
+        language: tuneLangSelect.value || 'en',
+        temperature: tuneTempSlider.value,
+        max_cycles: 1
+      });
+      const prompt = tunePromptInput.value.trim();
+      if (prompt) params.set('initial_prompt', prompt);
+      return `${proto}//${loc.host}/ws?${params.toString()}`;
+    }
+
+    function connectWebSocket() {
+      return new Promise((resolve, reject) => {
+        if (ws && ws.readyState === WebSocket.OPEN) {
+          resolve(ws);
+          return;
+        }
+
+        const url = buildWsUrl();
+        ws = new WebSocket(url);
+        ws.binaryType = 'arraybuffer';
+
+        statusText.textContent = 'Connecting...';
+        statusDot.className = 'status-dot';
+
+        ws.onopen = () => {
+          statusText.textContent = 'Live Meeting';
+          statusDot.className = 'status-dot connected';
+          resolve(ws);
+        };
+
+        ws.onmessage = (event) => {
+          handleServerMessage(event.data);
+        };
+
+        ws.onerror = (err) => {
+          console.error('WebSocket error:', err);
+          statusText.textContent = 'Error';
+          statusDot.className = 'status-dot';
+          reject(err);
+        };
+
+        ws.onclose = () => {
+          statusText.textContent = 'Disconnected';
+          statusDot.className = 'status-dot';
+          if (isRecording) stopRecording();
+        };
+      });
+    }
+
+    async function reconnectWithCurrentTuning() {
+      if (ws) ws.close();
+      await connectWebSocket();
+    }
+
+    function handleServerMessage(jsonString) {
+      try {
+        const msg = JSON.parse(jsonString);
+
+        // Handle direct WebSocket meeting insights packets
+        if (msg.type === "insights_ready" && msg.data) {
+          renderMeetingIntelligence(msg.data);
+          return;
+        }
+
+        if (msg.type === "insights_error") {
+          console.warn("Meeting insight note:", msg.error);
+          return;
+        }
+
+        if (msg.type === "transcript_chunk" && msg.text) {
+          addFinalSegment(msg.text, 0);
+          return;
+        }
+
+        const isPartial = msg.is_partial;
+        const text = (msg.data && msg.data.text) ? msg.data.text.trim() : '';
+        const latency = msg.time ? Math.round(msg.time) : 0;
+
+        if (latency > 0) {
+          latencyVal.textContent = `${latency} ms`;
+          latencyRecords.push(latency);
+        }
+
+        if (!text) return;
+
+        if (isPartial) {
+          partialBox.style.display = 'flex';
+          partialText.textContent = text;
+        } else {
+          partialBox.style.display = 'none';
+          partialText.textContent = '';
+          addFinalSegment(text, latency);
+          // Automatically run NLP extraction on every committed sentence
+          triggerMeetingNLP();
+        }
+      } catch (err) {
+        console.error('Failed to parse server message:', err);
+      }
+    }
+
+    function addFinalSegment(text, latency) {
+      emptyFeed.style.display = 'none';
+      fullTranscript.push(text);
+
+      const segmentEl = document.createElement('div');
+      segmentEl.className = 'segment-bubble';
+      
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+      segmentEl.innerHTML = `
+        <div class="segment-meta">
+          <span class="segment-time">${timeStr}</span>
+          <span class="segment-latency">${latency} ms</span>
+        </div>
+        <div class="segment-text">${escapeHtml(text)}</div>
+      `;
+
+      transcriptFeed.insertBefore(segmentEl, partialBox);
+      transcriptFeed.scrollTop = transcriptFeed.scrollHeight;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // Push calendar events to backend Google Calendar sync
+    async function pushToCalendar(calendarEvents) {
+      if (!calendarEvents || calendarEvents.length === 0) return;
+      try {
+        const syncRes = await fetch('/calendar/sync', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({ calendar_events: calendarEvents, timezone: 'Asia/Kolkata' })
+        });
+        const syncData = await syncRes.json();
+        if (syncData.status === 'success') {
+          alert(`✅ Successfully added ${syncData.synced_count} event(s) to Google Calendar!`);
+        } else {
+          alert(`ℹ️ Google Calendar Sync: ${syncData.message}`);
+        }
+      } catch (err) {
+        alert('Calendar sync error: ' + err.message);
+      }
+    }
+
+    // Meeting NLP Intelligence Trigger
+    async function triggerMeetingNLP() {
+      let fullText = fullTranscript.join(' ');
+      if (!fullText.trim()) {
+        fullText = "Antigravity dashboard demo on September 5th. 10 days remaining. Prioritize insights panel and real-time transcript view — both must-haves. Summary export deferred to next sprint. Working build due September 3rd for internal review. Flag blockers by end of day tomorrow.";
+        addFinalSegment(fullText, 35);
+      }
+
+      try {
+        const res = await fetch('/analyze/meeting', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: fullText, meeting_title: "aiKart Strategy Sync" })
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          renderMeetingIntelligence(data);
+        }
+      } catch (err) {
+        console.warn('NLP extraction error:', err);
+      }
+    }
+
+    btnRunNLP.addEventListener('click', triggerMeetingNLP);
+
+    function renderMeetingIntelligence(data) {
+      // Top Alert Banner for Calendar Events
+      const gcalBanner = document.getElementById('gcalAlertBanner');
+      const gcalText = document.getElementById('gcalAlertCountText');
+      const btnGcalAction = document.getElementById('btnGcalBannerAction');
+
+      if (data.calendar_events && data.calendar_events.length > 0) {
+        gcalBanner.style.display = 'flex';
+        gcalText.textContent = `${data.calendar_events.length} calendar event(s) detected —`;
+        btnGcalAction.onclick = () => pushToCalendar(data.calendar_events);
+      } else {
+        gcalBanner.style.display = 'none';
+      }
+
+      // Action Items
+      if (data.action_items && data.action_items.length > 0) {
+        actionItemsCount.textContent = `${data.action_items.length} items`;
+        taskStatVal.textContent = data.action_items.length;
+        actionItemsContainer.innerHTML = '';
+        data.action_items.forEach((item) => {
+          const ownerName = item.owner || item.assignee || 'Team';
+          const deadlineText = item.deadline ? ` • ⏰ ${escapeHtml(item.deadline)}` : '';
+          const taskDiv = document.createElement('div');
+          taskDiv.className = 'task-item';
+          taskDiv.innerHTML = `
+            <input type="checkbox" style="cursor: pointer; margin-top: 3px;" onchange="this.parentElement.classList.toggle('done', this.checked)">
+            <div style="flex: 1;">
+              <div style="font-weight: 600; color: var(--foreground);">${escapeHtml(item.task)}</div>
+              <div class="task-meta">👤 ${escapeHtml(ownerName)}${deadlineText}</div>
+            </div>
+          `;
+          actionItemsContainer.appendChild(taskDiv);
+        });
+      }
+
+      // Projects & Topics
+      const allProjectsAndTopics = [...(data.projects || []), ...(data.topics || [])];
+      if (allProjectsAndTopics.length > 0) {
+        projectsContainer.innerHTML = '';
+        [...new Set(allProjectsAndTopics)].forEach(proj => {
+          const chip = document.createElement('span');
+          chip.className = 'project-chip';
+          chip.textContent = proj;
+          projectsContainer.appendChild(chip);
+        });
+      }
+
+      // Deadlines & Reminders
+      if (data.reminders && data.reminders.length > 0 || (data.calendar_events && data.calendar_events.length > 0)) {
+        deadlinesContainer.innerHTML = '';
+        
+        if (data.calendar_events && data.calendar_events.length > 0) {
+          const syncAllBtn = document.createElement('button');
+          syncAllBtn.className = 'btn-primary-record';
+          syncAllBtn.style.padding = '6px 14px';
+          syncAllBtn.style.fontSize = '0.78rem';
+          syncAllBtn.style.marginBottom = '8px';
+          syncAllBtn.innerHTML = '📅 Push All to Google Calendar';
+          syncAllBtn.onclick = async () => {
+            try {
+              const syncRes = await fetch('/calendar/sync', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ calendar_events: data.calendar_events, timezone: 'Asia/Kolkata' })
+              });
+              const syncData = await syncRes.json();
+              if (syncData.status === 'success') {
+                alert(`✅ Successfully synced ${syncData.synced_count} event(s) to Google Calendar!`);
+              } else {
+                alert(`ℹ️ Google Calendar: ${syncData.message}`);
+              }
+            } catch (err) {
+              alert('Calendar sync error: ' + err.message);
+            }
+          };
+          deadlinesContainer.appendChild(syncAllBtn);
+        }
+
+        data.reminders.forEach((r, idx) => {
+          const dl = document.createElement('div');
+          dl.className = 'deadline-card';
+          dl.innerHTML = `
+            <div style="flex: 1;">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--foreground);">${escapeHtml(r.title)}</div>
+              <div style="font-size: 0.75rem; color: var(--primary); font-weight: 600;">⏰ Due: ${escapeHtml(r.due)}</div>
+            </div>
+            <div style="display: flex; gap: 4px;">
+              <button class="btn-remind" id="btnSetReminder-${idx}">🔔 Remind</button>
+              <button class="btn-ics" id="btnDownloadIcs-${idx}">📅 .ics</button>
+            </div>
+          `;
+          deadlinesContainer.appendChild(dl);
+
+          setTimeout(() => {
+            const remindBtn = document.getElementById(`btnSetReminder-${idx}`);
+            const icsBtn = document.getElementById(`btnDownloadIcs-${idx}`);
+            if (remindBtn) {
+              remindBtn.addEventListener('click', () => {
+                if (Notification.permission === "granted") {
+                  new Notification("🔔 aiKart Reminder", {
+                    body: `${r.title} (Due: ${r.due})`,
+                    icon: "/static/logo-icon.svg"
+                  });
+                }
+                alert(`Reminder set for: ${r.title}`);
+              });
+            }
+            if (icsBtn) {
+              icsBtn.addEventListener('click', () => {
+                const blob = new Blob([r.ics_data || 'BEGIN:VCALENDAR\nEND:VCALENDAR'], { type: 'text/calendar;charset=utf-8' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = `meeting-event-${idx + 1}.ics`;
+                a.click();
+              });
+            }
+          }, 50);
+        });
+      }
+
+      // Executive Summary & Insights
+      const summaryText = document.getElementById('summaryText');
+      const decisionsList = document.getElementById('decisionsList');
+      const blockersList = document.getElementById('blockersList');
+      const nextStepsList = document.getElementById('nextStepsList');
+
+      if (data.summary) {
+        summaryText.textContent = data.summary;
+      }
+
+      if (data.key_decisions && data.key_decisions.length > 0) {
+        decisionsList.innerHTML = '';
+        data.key_decisions.forEach(d => {
+          const li = document.createElement('li');
+          li.textContent = d;
+          decisionsList.appendChild(li);
+        });
+      }
+
+      if (data.blockers_and_risks && data.blockers_and_risks.length > 0) {
+        blockersList.innerHTML = '';
+        data.blockers_and_risks.forEach(b => {
+          const li = document.createElement('li');
+          li.textContent = b;
+          blockersList.appendChild(li);
+        });
+      }
+
+      if (data.next_steps && data.next_steps.length > 0) {
+        nextStepsList.innerHTML = '';
+        data.next_steps.forEach(s => {
+          const li = document.createElement('li');
+          li.textContent = s;
+          nextStepsList.appendChild(li);
+        });
+      }
+
+      // Generate formatted Markdown Meeting Minutes
+      window.currentMeetingMinutesMarkdown = `
+# 📝 aiKart Meeting Minutes & Executive Summary
+*Date: ${new Date().toLocaleString()}*
+
+## 📌 Executive Summary
+${data.summary || 'Meeting coordination session.'}
+
+## 🎯 Key Decisions
+${(data.key_decisions || []).map(d => '- ' + d).join('\n')}
+
+## ✅ Action Items & Tasks
+${(data.action_items || []).map(a => `- [ ] **${a.owner}**: ${a.task} ${a.deadline ? '*(Due: ' + a.deadline + ')*' : ''}`).join('\n') || '- None recorded.'}
+
+## 🚀 Projects Mentioned
+${(data.projects || []).map(p => '- ' + p).join('\n') || '- None recorded.'}
+
+## ⚠️ Blockers & Dependencies
+${(data.blockers_and_risks || []).map(b => '- ' + b).join('\n')}
+
+## 🗓️ Next Steps
+${(data.next_steps || []).map((s, i) => `${i+1}. ${s}`).join('\n')}
+      `.trim();
+    }
+
+    // Minutes Copy & Export Tools
+    document.getElementById('btnCopyMinutes').addEventListener('click', () => {
+      const text = window.currentMeetingMinutesMarkdown || 'No meeting minutes generated yet.';
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btnCopyMinutes');
+        const orig = btn.innerHTML;
+        btn.innerHTML = '✅ Copied!';
+        setTimeout(() => btn.innerHTML = orig, 1500);
+      });
+    });
+
+    document.getElementById('btnDownloadMinutes').addEventListener('click', () => {
+      const text = window.currentMeetingMinutesMarkdown || 'No meeting minutes generated yet.';
+      const blob = new Blob([text], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `meeting-minutes-${Date.now()}.md`;
+      a.click();
+    });
+
+    function convertFloat32ToInt16PCM(inputBuffer, inputSampleRate) {
+      const targetSampleRate = 16000;
+      let buffer = inputBuffer;
+      if (inputSampleRate !== targetSampleRate) {
+        const ratio = inputSampleRate / targetSampleRate;
+        const newLength = Math.round(inputBuffer.length / ratio);
+        const result = new Float32Array(newLength);
+        for (let i = 0; i < newLength; i++) {
+          result[i] = inputBuffer[Math.floor(i * ratio)];
+        }
+        buffer = result;
+      }
+      const pcm16 = new Int16Array(buffer.length);
+      for (let i = 0; i < buffer.length; i++) {
+        const s = Math.max(-1, Math.min(1, buffer[i]));
+        pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+      }
+      return pcm16.buffer;
+    }
+
+    async function startRecording() {
+      try {
+        await connectWebSocket();
+
+        mediaStream = await navigator.mediaDevices.getUserMedia({
+          audio: {
+            channelCount: 1,
+            sampleRate: 16000,
+            echoCancellation: true,
+            noiseSuppression: true,
+          }
+        });
+
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioContext.createMediaStreamSource(mediaStream);
+
+        analyser = audioContext.createAnalyser();
+        analyser.fftSize = 128;
+        dataArray = new Uint8Array(analyser.frequencyBinCount);
+        source.connect(analyser);
+        visPlaceholder.style.display = 'none';
+        drawVisualizer();
+
+        scriptProcessor = audioContext.createScriptProcessor(1024, 1, 1);
+        source.connect(scriptProcessor);
+        scriptProcessor.connect(audioContext.destination);
+
+        scriptProcessor.onaudioprocess = (e) => {
+          if (!isRecording || ws.readyState !== WebSocket.OPEN) return;
+          const inputData = e.inputBuffer.getChannelData(0);
+          const pcmData = convertFloat32ToInt16PCM(inputData, audioContext.sampleRate);
+          ws.send(pcmData);
+        };
+
+        isRecording = true;
+        btnToggleRecord.classList.add('recording');
+        btnRecordText.textContent = 'Stop Meeting';
+        liveIndicator.style.display = 'inline-flex';
+
+        startTime = Date.now();
+        timerInterval = setInterval(() => {
+          const sec = Math.floor((Date.now() - startTime) / 1000);
+          const m = String(Math.floor(sec / 60)).padStart(2, '0');
+          const s = String(sec % 60).padStart(2, '0');
+          timerVal.textContent = `${m}:${s}`;
+        }, 1000);
+
+      } catch (err) {
+        alert('Microphone access failed: ' + err.message);
+        stopRecording();
+      }
+    }
+
+    function stopRecording() {
+      isRecording = false;
+      btnToggleRecord.classList.remove('recording');
+      btnRecordText.textContent = 'Start Live Meeting';
+      liveIndicator.style.display = 'none';
+
+      if (timerInterval) clearInterval(timerInterval);
+      if (scriptProcessor) {
+        scriptProcessor.disconnect();
+        scriptProcessor = null;
+      }
+      if (mediaStream) {
+        mediaStream.getTracks().forEach(t => t.stop());
+        mediaStream = null;
+      }
+      if (audioContext && audioContext.state !== 'closed') {
+        audioContext.close();
+        audioContext = null;
+      }
+      if (animationId) cancelAnimationFrame(animationId);
+      canvasCtx.clearRect(0, 0, visualizerCanvas.width, visualizerCanvas.height);
+      visPlaceholder.style.display = 'flex';
+
+      // Trigger 2: Stop button clicked -> POST /stop-meeting -> fire extract_insights()
+      const currentFullText = fullTranscript.join(' ').trim();
+      if (currentFullText) {
+        fetch('/stop-meeting', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ transcript: currentFullText })
+        }).then(r => r.json()).then(res => {
+          if (res.type === 'insights_ready' && res.data) {
+            renderMeetingIntelligence(res.data);
+          }
+        }).catch(err => console.warn('Stop meeting insight trigger note:', err));
+      } else {
+        triggerMeetingNLP();
+      }
+    }
+
+    btnToggleRecord.addEventListener('click', () => {
+      if (isRecording) stopRecording();
+      else startRecording();
+    });
+
+    btnSampleAudio.addEventListener('click', async () => {
+      if (isRecording) stopRecording();
+      try {
+        btnSampleAudio.disabled = true;
+        btnSampleAudio.innerHTML = 'Fetching Sample...';
+        await connectWebSocket();
+        
+        const response = await fetch('/tests/resources/3081-166546-0000.wav');
+        let arrayBuffer;
+        if (response.ok) {
+          arrayBuffer = await response.arrayBuffer();
+        } else {
+          throw new Error("Sample file endpoint returned " + response.status);
+        }
+
+        const sampleCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const audioBuf = await sampleCtx.decodeAudioData(arrayBuffer);
+        const floatData = audioBuf.getChannelData(0);
+        const pcmBuffer = convertFloat32ToInt16PCM(floatData, audioBuf.sampleRate);
+        const pcmUint8 = new Uint8Array(pcmBuffer);
+
+        btnSampleAudio.innerHTML = 'Streaming Sample...';
+        liveIndicator.style.display = 'inline-flex';
+
+        const chunkSize = 2048;
+        for (let i = 0; i < pcmUint8.length; i += chunkSize) {
+          if (ws.readyState !== WebSocket.OPEN) break;
+          const chunk = pcmUint8.slice(i, i + chunkSize);
+          ws.send(chunk);
+          await new Promise(r => setTimeout(r, 64));
+        }
+        setTimeout(triggerMeetingNLP, 600);
+      } catch (err) {
+        console.warn('Sample stream error:', err);
+        alert('Sample stream error: ' + err.message);
+      } finally {
+        btnSampleAudio.disabled = false;
+        btnSampleAudio.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg> Stream Sample Audio`;
+      }
+    });
+
+    fileDropzone.addEventListener('click', () => fileInput.click());
+    fileDropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      fileDropzone.classList.add('dragover');
+    });
+    fileDropzone.addEventListener('dragleave', () => fileDropzone.classList.remove('dragover'));
+    fileDropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileDropzone.classList.remove('dragover');
+      if (e.dataTransfer.files.length > 0) processUploadedAudio(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', (e) => {
+      if (e.target.files.length > 0) processUploadedAudio(e.target.files[0]);
+    });
+
+    async function processUploadedAudio(file) {
+      try {
+        await connectWebSocket();
+        emptyFeed.style.display = 'none';
+
+        const fileArrayBuf = await file.arrayBuffer();
+        const decodeCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const audioBuf = await decodeCtx.decodeAudioData(fileArrayBuf);
+        const floatData = audioBuf.getChannelData(0);
+        const pcmBuffer = convertFloat32ToInt16PCM(floatData, audioBuf.sampleRate);
+        const pcmUint8 = new Uint8Array(pcmBuffer);
+
+        const chunkSize = 2048;
+        liveIndicator.style.display = 'inline-flex';
+
+        for (let i = 0; i < pcmUint8.length; i += chunkSize) {
+          if (ws.readyState !== WebSocket.OPEN) break;
+          const chunk = pcmUint8.slice(i, i + chunkSize);
+          ws.send(chunk);
+          await new Promise(r => setTimeout(r, 40));
+        }
+        setTimeout(triggerMeetingNLP, 600);
+      } catch (err) {
+        alert('Failed to decode/stream audio file: ' + err.message);
+      }
+    }
+
+    document.getElementById('btnCopyTranscript').addEventListener('click', () => {
+      const text = fullTranscript.join('\n');
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btnCopyTranscript');
+        const orig = btn.innerHTML;
+        btn.innerHTML = 'Copied!';
+        setTimeout(() => btn.innerHTML = orig, 1500);
+      });
+    });
+
+    document.getElementById('btnDownloadTranscript').addEventListener('click', () => {
+      const text = fullTranscript.join('\n');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `aikart-meeting-transcript-${Date.now()}.txt`;
+      a.click();
+    });
+
+    document.getElementById('btnClearTranscript').addEventListener('click', () => {
+      fullTranscript = [];
+      const cards = transcriptFeed.querySelectorAll('.segment-bubble');
+      cards.forEach(c => c.remove());
+      partialBox.style.display = 'none';
+      emptyFeed.style.display = 'flex';
+      taskStatVal.textContent = '0';
+      actionItemsCount.textContent = '0 items';
+      actionItemsContainer.innerHTML = '<p style="font-size: 0.8rem; color: var(--dim);">Speak action items to auto-populate tasks.</p>';
+      deadlinesContainer.innerHTML = '<p style="font-size: 0.8rem; color: var(--dim);">Deadlines with 1-click reminders will appear here.</p>';
+    });
+  </script>
+</body>
+</html>

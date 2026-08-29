@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>aiKart Meeting Assistant</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <span class="brand-title">aiKart</span>
+      <span class="brand-badge">Meeting AI</span>
+    </div>
+    <div class="status-badge">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusText">Ready</span>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" id="tabTranscript">Live Meeting</button>
+    <button class="nav-tab" id="tabSummary">Summary</button>
+    <button class="nav-tab" id="tabInsights">Tasks</button>
+    <button class="nav-tab" id="tabDeadlines">Reminders</button>
+  </nav>
+
+  <!-- Main Content -->
+  <div class="content">
+
+    <!-- Controls -->
+    <div class="control-box">
+      <button class="btn-primary" id="btnToggleRecord">
+        <span id="recordLabel">Start Live Audio</span>
+      </button>
+      <button class="btn-secondary" id="btnAnalyze">
+        ✨ Summary &amp; Insights
+      </button>
+    </div>
+
+    <!-- Calendar Detected Alert Banner -->
+    <div id="extGcalBanner" style="display: none; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 8px 10px; align-items: center; justify-content: space-between; gap: 6px;">
+      <div style="display: flex; align-items: center; gap: 4px;">
+        <span>📅</span>
+        <span id="extGcalText" style="font-size: 11px; color: #1e40af; font-weight: 600;">
+          0 event(s) detected —
+        </span>
+      </div>
+      <button id="btnExtGcalAction" style="font-size: 10px; background: #0050FF; color: #ffffff; padding: 4px 8px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer;">
+        Add to Google Calendar
+      </button>
+    </div>
+
+    <!-- Section 1: Live Transcript -->
+    <div id="sectionTranscript" class="card">
+      <div class="card-header">
+        <span>Live Meeting Audio Feed</span>
+        <button id="btnClear" style="background: none; border: none; font-size: 11px; color: var(--muted); cursor: pointer;">Clear</button>
+      </div>
+      <div class="transcript-view" id="transcriptFeed">
+        <p style="color: var(--muted); font-size: 12px; text-align: center; margin-top: 50px;">
+          Click "Start Live Audio" to capture meeting speech from Google Meet, Zoom, or microphone.
+        </p>
+      </div>
+    </div>
+
+    <!-- Section 2: Executive Summary & Decisions -->
+    <div id="sectionSummary" class="card" style="display: none;">
+      <div class="card-header">
+        <span>📊 Executive Summary</span>
+        <button id="btnExtCopyMinutes" style="background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary-border); border-radius: 4px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer;">📋 Copy Minutes</button>
+      </div>
+      <p id="extSummaryText" style="font-size: 12px; line-height: 1.5; color: var(--foreground); font-weight: 500;">
+        Summary will generate automatically when speech concludes.
+      </p>
+
+      <div style="margin-top: 8px;">
+        <div class="card-header" style="margin-bottom: 4px;">
+          <span>🎯 Key Decisions</span>
+        </div>
+        <ul id="extDecisionsList" style="font-size: 11px; padding-left: 16px; color: var(--muted); line-height: 1.4;">
+          <li>Decisions will appear here.</li>
+        </ul>
+      </div>
+
+      <div style="margin-top: 8px;">
+        <div class="card-header" style="margin-bottom: 4px;">
+          <span>🚀 Next Steps</span>
+        </div>
+        <ol id="extNextStepsList" style="font-size: 11px; padding-left: 16px; color: var(--foreground); font-weight: 600; line-height: 1.4;">
+          <li>Next steps will appear here.</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Section 3: Action Items & Projects -->
+    <div id="sectionInsights" class="card" style="display: none;">
+      <div class="card-header">
+        <span>Action Items Extracted</span>
+        <span id="taskCount" style="font-size: 11px; color: var(--muted);">0 tasks</span>
+      </div>
+      <div class="item-list" id="actionItemsList">
+        <p style="color: var(--muted); font-size: 12px;">No action items detected yet. Click "Summary &amp; Insights" or continue speaking.</p>
+      </div>
+
+      <div style="margin-top: 8px;">
+        <div class="card-header" style="margin-bottom: 6px;">
+          <span>Active Projects</span>
+        </div>
+        <div class="project-tags" id="projectsList">
+          <span class="project-badge">aiKart</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 4: Deadlines & Reminders -->
+    <div id="sectionDeadlines" class="card" style="display: none;">
+      <div class="card-header">
+        <span>Deadlines &amp; Calendar Reminders</span>
+      </div>
+      <div class="item-list" id="deadlinesList">
+        <p style="color: var(--muted); font-size: 12px;">No deadlines detected yet.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <span>Connected to: <strong>localhost:8181</strong></span>
+    <span id="timerText">00:00</span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

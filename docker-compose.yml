@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  whisperflow:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: aikart/whisperflow:latest
+    container_name: aikart-whisperflow
+    restart: unless-stopped
+    ports:
+      - "8181:8181"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - WF_MODEL_NAME=tiny.en.pt
+      - WF_LANGUAGE=en
+      - WF_TEMPERATURE=0.0
+      - WF_MAX_CYCLES=1
+      - WF_MAX_SESSIONS=10
+      - WF_TIMEZONE=Asia/Kolkata
+      # Optional: set an API key for access protection
+      # - WF_API_KEY=your-secure-key
+    volumes:
+      # Persist downloaded Whisper models on the host
+      - whisper-models:/root/.cache/whisper
+      # Mount Google Calendar token if available
+      - ./token.json:/app/token.json:ro
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8181/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  whisper-models:
+    name: aikart-whisper-models

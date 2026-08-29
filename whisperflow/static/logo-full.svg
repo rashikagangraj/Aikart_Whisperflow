@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" width="100%" height="100%" fill="none">
+  <defs>
+    <style>
+      .blue-mark {
+        stroke: #0050FF;
+        stroke-width: 32;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+      }
+      .blue-dot {
+        fill: #0050FF;
+      }
+      .black-text {
+        fill: #050814;
+      }
+    </style>
+  </defs>
+
+  <!-- ai Icon (Electric Blue #0050FF) -->
+  <g id="ai-icon">
+    <!-- Blue dot above the 'i' stem -->
+    <circle cx="340" cy="72" r="22" class="blue-dot" />
+    
+    <!-- Continuous loop ribbon for 'ai' -->
+    <path d="M 230 98 
+             C 175 70, 95 90, 68 142 
+             C 40 196, 82 232, 142 232 
+             C 215 232, 280 180, 310 135 
+             C 328 108, 340 114, 340 148 
+             L 340 232" 
+          class="blue-mark" />
+  </g>
+
+  <!-- 'kart' Wordmark (Deep Solid Black #050814) -->
+  <g id="kart-wordmark" class="black-text">
+    <!-- 'k' -->
+    <!-- Vertical stem -->
+    <rect x="420" y="76" width="28" height="156" rx="14" />
+    <!-- Diagonal arms with smooth rounded joints -->
+    <path d="M 440 160 L 522 84 C 528 78, 538 78, 545 84 C 552 91, 552 101, 545 108 L 476 172 L 548 226 C 555 232, 555 242, 548 248 C 542 254, 532 254, 526 248 L 440 184 Z" />
+
+    <!-- 'a' (Unique futuristic geometric tech letterform) -->
+    <path d="M 580 116 C 580 92, 602 76, 638 76 L 666 76 C 696 76, 714 92, 714 118 L 714 136 C 714 144, 708 150, 700 150 L 610 150 C 600 150, 594 156, 594 166 C 594 176, 602 184, 614 184 L 684 184 C 700 184, 714 196, 714 212 C 714 228, 700 236, 684 236 L 634 236 C 598 236, 580 220, 580 196 Z M 608 126 L 686 126 L 686 114 C 686 104, 678 98, 664 98 L 636 98 C 622 98, 608 104, 608 114 Z" />
+
+    <!-- 'r' -->
+    <rect x="746" y="104" width="28" height="128" rx="14" />
+    <path d="M 760 128 C 772 110, 792 100, 818 100 C 828 100, 836 104, 840 110 C 844 116, 842 126, 834 130 C 828 132, 822 132, 814 132 C 794 132, 780 142, 774 158 L 774 232 L 746 232 Z" />
+
+    <!-- 't' -->
+    <!-- Main stem & foot -->
+    <path d="M 882 76 C 890 76, 896 82, 896 90 L 896 208 C 896 224, 908 234, 926 234 C 934 234, 942 232, 948 228 C 954 224, 962 228, 964 236 C 966 244, 960 252, 950 258 C 940 262, 928 264, 916 264 C 884 264, 868 244, 868 212 L 868 132 L 848 132 C 840 132, 834 126, 834 118 C 834 110, 840 104, 848 104 L 868 104 L 868 90 C 868 82, 874 76, 882 76 Z M 868 104 L 920 104 C 928 104, 934 110, 934 118 C 934 126, 928 132, 920 132 L 868 132 Z" />
+  </g>
+</svg>

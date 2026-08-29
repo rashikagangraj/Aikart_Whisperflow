@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: whisper-flow
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: standard
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: WF_MODEL
+        value: tiny.en.pt
+      - key: WF_LANGUAGE
+        value: en
+      - key: WF_TEMPERATURE
+        value: "0.0"
+      - key: WF_MAX_CYCLES
+        value: "1"
+      - key: WF_MAX_SESSIONS
+        value: "10"
+      - key: WF_TIMEZONE
+        value: Asia/Kolkata
+    healthCheckPath: /health

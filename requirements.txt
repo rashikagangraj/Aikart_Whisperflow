@@ -1,4 +1,4 @@
-# runtime dependencies only (dev/test tooling lives in requirements-dev.txt)
+# runtime dependencies
 fastapi==0.108.0
 uvicorn[standard]==0.52.1
 python-multipart==0.0.32
@@ -6,3 +6,8 @@ openai-whisper==20250625
 torch
 numpy
 PyAudio==0.2.14
+requests>=2.31.0
+python-dotenv>=1.0.0
+pydantic>=2.0.0
+langgraph>=0.0.10
+anyio>=4.0.0

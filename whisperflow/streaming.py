@@ -5,7 +5,7 @@ import uuid
 import asyncio
 import logging
 from queue import Queue
-from typing import Callable
+from typing import Callable, Optional
 
 from whisperflow import config
 
@@ -46,9 +46,13 @@ async def transcribe(
     queue: Queue,
     transcriber: Callable[[list], dict],
     segment_closed: Callable[[dict], None],
+    max_cycles: Optional[int] = None,
 ):
     """the transcription loop"""
     window, prev_result, cycles = [], {}, 0
+    effective_max_cycles = (
+        max_cycles if max_cycles is not None else config.DEFAULT_MAX_CYCLES
+    )
 
     while not should_stop[0]:
         start = time.time()
@@ -69,7 +73,7 @@ async def transcribe(
             "time": (time.time() - start) * 1000,
         }
 
-        if should_close_segment(result, prev_result, cycles):
+        if should_close_segment(result, prev_result, cycles, effective_max_cycles):
             window, prev_result, cycles = [], {}, 0
             result["is_partial"] = False
         elif result["data"]["text"] == prev_result.get("data", {}).get("text", ""):
@@ -92,13 +96,21 @@ def should_close_segment(result: dict, prev_result: dict, cycles, max_cycles=1):
 class TranscribeSession:  # pylint: disable=too-few-public-methods
     """transcription state"""
 
-    def __init__(self, transcribe_async, send_back_async) -> None:
+    def __init__(
+        self, transcribe_async, send_back_async, max_cycles: Optional[int] = None
+    ) -> None:
         """ctor"""
         self.id = uuid.uuid4()  # pylint: disable=invalid-name
         self.queue = Queue()
         self.should_stop = [False]
         self.task = asyncio.create_task(
-            transcribe(self.should_stop, self.queue, transcribe_async, send_back_async)
+            transcribe(
+                self.should_stop,
+                self.queue,
+                transcribe_async,
+                send_back_async,
+                max_cycles,
+            )
         )
 
     def add_chunk(self, chunk: bytes):

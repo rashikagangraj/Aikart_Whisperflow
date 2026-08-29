@@ -162,3 +162,10 @@ cython_debug/
 .vscode/
 
 nohup.out
+token.json
+credentials.json
+*.ics
+*.wav.part
+whisper-models/
+whisperflow/models/*.pt
+.env.local
